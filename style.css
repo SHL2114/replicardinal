@@ -1,0 +1,1058 @@
+@import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap");
+@font-face {
+    font-family: 'Marker Pens';
+    src: url('assets/fonts/marker-pens.ttf') format('truetype');
+    font-display: swap;
+}
+/* 01 / FARVER OG DESIGNVARIABLER */
+:root {
+    --carbon: #191919;
+    --paper: #ece8e3;
+    --orange: #dc582a;
+    --white: #f5f3ef;
+    --muted: #a49b90;
+    --heading: Arial, Helvetica, sans-serif;
+    --mono: 'Courier New', monospace;
+    --disk-width: clamp(150px, 18vw, 230px);
+    --disk-gap: 22px;
+}
+
+/* 02 / GRUNDSTYLING */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--carbon); font-family: var(--mono); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 5px; }
+h1, h2, h3 { font-family: var(--heading); font-weight: 900; text-transform: uppercase; letter-spacing: -.045em; line-height: .98; margin: 0; }
+h1 { font-size: clamp(46px, 7.3vw, 112px); }
+h2 { font-size: clamp(32px, 4.5vw, 65px); }
+h3 { font-size: clamp(25px, 3.5vw, 45px); }
+em { color: var(--orange); font-style: normal; }
+p { font-size: clamp(14px, 1.4vw, 19px); line-height: 1.5; max-width: 48ch; }
+
+/* 03 / HEADER */
+.header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 6%; background: var(--carbon); color: var(--white); }
+.brand { font: 900 22px var(--heading); letter-spacing: -.04em; }
+nav { display: flex; flex-wrap: wrap; gap: clamp(15px, 3vw, 45px); }
+nav a { font-size: 13px; text-transform: uppercase; }
+nav a:hover, nav a:focus-visible { color: var(--orange); }
+
+/* 04 / SEKTIONER OG TYPOGRAFI */
+.section { padding: clamp(55px, 7vw, 110px) 7%; }
+.split { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 9%; }
+.hero { min-height: 72vh; }
+.eyebrow { display: flex; align-items: center; gap: 18px; font-size: 13px; font-weight: bold; text-transform: uppercase; margin: 0 0 30px; }
+.eyebrow::after { content: ''; width: 110px; height: 1px; background: currentColor; }
+.dark { position: relative; background: var(--carbon); color: var(--white); }
+.dark::before { content: ''; position: absolute; top: -17px; left: 7%; width: 35%; height: 18px; background: var(--carbon); clip-path: polygon(6% 0,94% 0,100% 100%,0 100%); }
+.dark .eyebrow { color: #ff814c; }
+
+/* 05 / KNAPPER OG BILLEDRAMMER */
+.actions { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
+.button, .tags span { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border: 1px solid currentColor; border-radius: 3px; text-transform: uppercase; font-size: 13px; font-weight: bold; transition: background .2s, color .2s; }
+.button:hover { background: var(--carbon); color: var(--white); }
+.primary { background: var(--orange); color: #fff; border-color: var(--orange); }
+.image-slot { margin: 0; min-width: 0; }
+.image-slot figcaption { text-align: right; font-size: 13px; margin-bottom: 12px; }
+.placeholder { display: grid; place-items: center; aspect-ratio: 1 / 1.05; border: 1px solid currentColor; background: #00000005; font: 300 48px var(--heading); }
+.image-slot img { display: block; width: 100%; aspect-ratio: 1 / 1.05; object-fit: cover; border: 1px solid currentColor; }
+
+/* 06 / PROJEKTARKIV */
+.archive-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.controls { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.controls button { width: 40px; height: 40px; background: transparent; border: 1px solid; border-radius: 3px; font-size: 22px; }
+.controls button:hover:not(:disabled) { background: var(--carbon); color: var(--white); }
+.viewport { position: relative; overflow: hidden; height: calc(var(--disk-width) * 1.15 + 100px); margin-inline: -7%; touch-action: pan-y; cursor: grab; }
+.viewport.dragging { cursor: grabbing; }
+.rail { position: absolute; left: 50%; top: 45px; display: flex; gap: var(--disk-gap); will-change: transform; }
+
+/* 07 / FLOPPY DISKENS UDSEENDE */
+.disk { position: relative; flex: 0 0 var(--disk-width); width: var(--disk-width); aspect-ratio: 1 / 1.1; padding: 0; border: 0; background: transparent; cursor: inherit; filter: drop-shadow(0 8px 5px #0003); will-change: transform; }
+.shell { position: absolute; inset: 0; background: var(--disk); border-radius: 7px; clip-path: polygon(0 5%,6% 0,94% 0,100% 5%,100% 100%,0 100%); box-shadow: inset 3px 0 #ffffff20, inset -4px -7px #0002; }
+.metal { position: absolute; top: 0; left: 25%; width: 57%; height: 28%; border-radius: 0 0 5px 5px; background: #c4c2bd; border: 1px solid #8885; }
+.metal::after { content: ''; position: absolute; right: 13%; top: 10%; width: 20%; height: 80%; background: #242424; border-radius: 2px; }
+.sticker { position: absolute; left: 9%; right: 9%; top: 40%; bottom: 8%; padding: 10%; background: var(--label); color: var(--ink); border-radius: 4px; text-align: left; overflow: hidden; }
+.sticker small { font-size: 10px; }
+.sticker strong { display: block; font: 900 clamp(17px, 2vw, 30px)/1 var(--heading); margin-top: 7px; white-space: pre-line; letter-spacing: -.04em; }
+.sticker.stripe::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 25%; background: linear-gradient(#efb36c 33%,#e88143 33% 66%,#cf4d29 66%); }
+.notch { position: absolute; bottom: 9px; left: 5px; width: 7px; height: 9px; background: #151515; }
+.notch.right { left: auto; right: 5px; }
+.emboss { position: absolute; top: 12px; left: 10px; color: #0005; text-shadow: 0 1px #fff3; }
+
+/* 08 / PROJEKTINFORMATION */
+.dots { display: flex; justify-content: center; gap: 12px; }
+.dot { width: 12px; height: 12px; padding: 0; border: 1px solid; border-radius: 50%; background: transparent; }
+.dot.active { background: var(--carbon); }
+.hint { text-align: center; margin: 18px auto 35px; font-size: 11px; text-transform: uppercase; }
+.project-detail { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 25px; padding-top: 24px; border-top: 1px solid #19191940; min-height: 105px; }
+.project-number { display: inline-block; background: var(--orange); color: white; font-size: 11px; padding: 4px 7px; margin-bottom: 8px; }
+.metadata { display: grid; gap: 8px; border-left: 1px solid; padding-left: 25px; font-size: 13px; }
+.project-detail.fade { animation: appear .3s ease; }
+@keyframes appear { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 09 / KONTAKT OG FOOTER */
+.contact-note { color: #59534d; font-size: 14px; }
+footer { margin: 0 6%; padding: 30px 0 45px; border-top: 1px solid; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+footer p { font-size: 12px; }
+
+/* 10 / MOBIL OG TABLET */
+@media (max-width: 760px) {
+    .header { flex-direction: column; align-items: flex-start; }
+    .split { grid-template-columns: 1fr; gap: 40px; }
+    .hero { min-height: auto; }
+    .image-slot { max-width: 480px; width: 100%; }
+    .section { padding-inline: 6%; }
+    .viewport { margin-inline: -6%; }
+    .metadata { border-left: 0; padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+/* RETRO DISKETTER — indsæt nederst i style.css */
+.disk .shell {
+    background: repeating-linear-gradient(105deg, #ffffff06 0 1px, #00000005 1px 3px), linear-gradient(145deg,#ffffff16,transparent 45%,#00000018), var(--disk);
+    box-shadow: inset 3px 3px 2px #ffffff38, inset -4px -6px 3px #0004;
+}
+.disk .shell::before {
+    content: ''; position: absolute; inset: 3% 3% 4%;
+    border: 1px solid #0003; border-radius: 4px;
+    box-shadow: 0 1px 0 #ffffff35; pointer-events: none;
+}
+/* Mat metal og sort tusch */
+.disk .metal {
+    background: #c4c2bd;
+    box-shadow: none;
+    border: 1px solid #aeaca7;
+}
+.disk .marker-text {
+    position: absolute;
+    left: 3%; width: 61%; top: 50%;
+    transform: translateY(-50%) rotate(-5deg);
+    font-family: 'Marker Pens', 'Permanent Marker', cursive;
+    font-size: clamp(10px, 1.4vw, 19px);
+    font-weight: normal;
+    line-height: 1.05;
+    color: #191919;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    z-index: 1;
+}
+.disk .marker-text::after { content: none; display: none; }
+.disk .project-preview {
+    display: flex; padding: 5px; gap: 4px;
+    background: linear-gradient(120deg,#f8f5ed,#e4dfd4);
+    border: 1px solid #0003; box-shadow: 0 1px 2px #0002;
+}
+.disk .preview-image { flex: 1; min-width: 0; overflow: hidden; border: 1px solid #0001; border-radius: 2px; }
+.disk .preview-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.disk .disk-spec { width: 16%; background: #262626; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: space-around; font: 7px monospace; overflow: hidden; }
+.disk .disk-spec > span { writing-mode: vertical-rl; }
+.disk .barcode { width: 60%; height: 35%; background: repeating-linear-gradient(0deg,#eee 0 1px,transparent 1px 3px,#eee 3px 5px,transparent 5px 6px); }
+.disk .notch { box-shadow: inset 1px 1px 2px #000, 0 1px 0 #fff4; }
+/* PROJEKT – undgå at ordet bliver delt */
+
+.disk .marker-text {
+    width: 65%;
+    font-size: clamp(9px, 1.1vw, 15px);
+    line-height: 1.15;
+
+    word-break: normal;
+    overflow-wrap: normal;
+    white-space: pre-line;
+
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+/* =========================================
+   STICKY NAVIGATION BAR
+   ========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    /* Sort baggrund med 70% opacitet */
+    background: rgba(25, 25, 25, 0.7);
+
+    /* Sløring af indhold bag navigationen */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    /* Bløde overgange */
+    transition: background 0.3s ease;
+}
+
+/* Smooth scrolling mellem sektionerne */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+/* =========================================
+   FLOPPY DISK - TUSCHSKRIFT V2
+   ========================================= */
+
+.disk .marker-text {
+    position: absolute;
+    top: 50%;
+    left: 4%;
+    width: 62%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(-50%) rotate(-4deg);
+
+    text-align: center;
+    line-height: 1;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.disk .marker-word {
+    display: block;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.disk .marker-number {
+    display: block;
+    font-size: 19px;
+    margin-top: 3px;
+    white-space: nowrap;
+}
+/* =========================================
+   PROJEKTOVERSKRIFT
+   ========================================= */
+
+/* Skjul den gentagne orange boks */
+.archive .project-number {
+    display: none;
+}
+
+/* Projektoverskrift */
+.archive .project-detail h3 {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* Orange projektnummer */
+.accent-number {
+    color: #dc582a;
+}
+
+/* Afstand til floppydiskene */
+.archive .project-detail {
+    border: none;
+    padding: 0;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+/* PLACERING AF PROJEKTOVERSKRIFT */
+
+.archive .project-detail {
+    border: none;
+    padding: 0;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.archive .project-detail h3 {
+    font-size: 32px;
+    margin: 0;
+}
+/* FORSIDE - BILLEDE */
+
+.placeholder:has(.hero-image) {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+/* =========================================
+   RESPONSIVE FLOPPYDISKE
+   ========================================= */
+
+.archive .viewport {
+    width: 100%;
+    overflow: hidden;
+    min-height: calc(22vw + 60px);
+}
+
+/* Størrelse på floppydiskene */
+
+.archive .disk {
+    width: 18vw;
+    min-width: 18vw;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 0.92;
+    flex-shrink: 0;
+}
+
+/* Afstand mellem diskene */
+
+.archive .rail {
+    gap: 2vw;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    .archive .disk {
+        width: 28vw;
+        min-width: 28vw;
+    }
+
+    .archive .viewport {
+        min-height: calc(34vw + 50px);
+    }
+}
+
+/* Mobil */
+
+@media (max-width: 600px) {
+    .archive .disk {
+        width: 65vw;
+        min-width: 65vw;
+    }
+
+    .archive .viewport {
+        min-height: calc(78vw + 40px);
+    }
+}
+/* AFSTAND MELLEM FLOPPYDISKE */
+
+.archive .disk {
+    width: 16vw;
+    min-width: 16vw;
+}
+
+.archive .rail {
+    gap: 3vw;
+}
+
+@media (max-width: 1024px) {
+    .archive .disk {
+        width: 28vw;
+        min-width: 28vw;
+    }
+}
+
+@media (max-width: 600px) {
+    .archive .disk {
+        width: 65vw;
+        min-width: 65vw;
+    }
+}
+/* =================================
+   KONTAKTOPLYSNINGER
+================================= */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.contact-info a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #191919;
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a span {
+    color: #dc582a;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 90px;
+}
+
+.contact-info a:hover {
+    color: #dc582a;
+}
+
+
+/* =================================
+   NAVN I FOOTER
+================================= */
+
+footer .footer-name {
+    font-size: 15px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    color: #191919;
+    text-transform: none;
+}
+/* =================================
+   FÆLLES GRID OG MARGENER
+================================= */
+
+:root {
+    --page-margin: clamp(24px, 5vw, 120px);
+}
+
+.header,
+.section,
+footer {
+    box-sizing: border-box;
+    padding-left: var(--page-margin);
+    padding-right: var(--page-margin);
+}
+
+/* Header */
+
+.header {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Footer */
+
+footer {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+/* =================================
+   KONTAKTKORT
+================================= */
+
+.contact-info {
+    background: #191919;
+    color: #ebe7e1;
+
+    padding: 32px;
+    margin-top: 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    border: 1px solid #191919;
+    border-radius: 3px;
+
+    box-shadow: 6px 6px 0 #dc582a;
+}
+
+
+/* Kontaktkortets overskrift */
+
+.contact-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #dc582a;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid #555;
+}
+
+
+/* Kontaktlinks */
+
+.contact-info a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 10px;
+    padding: 22px 0;
+
+    color: #ebe7e1;
+    font-size: 17px;
+
+    border-bottom: 1px solid #555;
+
+    position: relative;
+    text-decoration: none;
+
+    transition: color 0.3s ease,
+                padding-left 0.3s ease;
+}
+
+
+/* Små orange overskrifter */
+
+.contact-info a span {
+    color: #dc582a;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* Pil ved kontaktlinks */
+
+.contact-info a::after {
+    content: "↗";
+    position: absolute;
+    right: 0;
+    top: 50%;
+
+    transform: translateY(-50%);
+    color: #dc582a;
+    font-size: 22px;
+}
+
+
+/* Hover-animation */
+
+.contact-info a:hover {
+    color: #dc582a;
+    padding-left: 8px;
+}
+
+
+/* Nederste tekniske tekst */
+
+.contact-bottom {
+    margin-top: 20px;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #999;
+}
+
+
+/* Mobiltilpasning */
+
+@media (max-width: 600px) {
+    .contact-info {
+        padding: 20px;
+    }
+
+    .contact-info a {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+        padding-right: 25px;
+    }
+}
+/* =================================
+   CENTRERET LAYOUT
+================================= */
+
+:root {
+    --content-width: 1200px;
+    --page-margin: max(
+        24px,
+        calc((100% - var(--content-width)) / 2)
+    );
+}
+
+
+/* Fælles placering af indhold */
+
+.header,
+.section,
+footer {
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: none;
+
+    padding-left: var(--page-margin);
+    padding-right: var(--page-margin);
+}
+
+
+/* Afstand mellem tekst og billeder */
+
+.section.split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(30px, 5vw, 80px);
+    align-items: center;
+}
+
+
+/* Billeder */
+
+.image-slot {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Projektarkivet går ud til skærmens kant */
+
+.archive .viewport {
+    width: 100vw;
+    max-width: none;
+
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    overflow: hidden;
+}
+
+
+/* Blød overgang ved floppydiskenes kanter */
+
+.archive .viewport {
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 6%,
+        black 94%,
+        transparent 100%
+    );
+}
+
+
+/* Undgå vandret scroll på hele hjemmesiden */
+
+body {
+    overflow-x: clip;
+}
+
+
+/* Mobiltilpasning */
+
+@media (max-width: 768px) {
+
+    .section.split {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+}
+
+/* =====================================
+   FLOATING NAVIGATION
+===================================== */
+
+.header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 28px;
+
+    background: rgba(25, 25, 25, 0.70);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+
+    z-index: 9999;
+}
+
+
+/* LOGO */
+
+.header .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.brand-name {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.8px;
+}
+
+.brand-name span {
+    display: inline-block;
+
+    width: 0.22em;
+    height: 0.22em;
+
+    margin-left: 0.10em;
+
+    background-color: #dc582a;
+    font-size: inherit;
+    color: transparent;
+    line-height: 0;
+    vertical-align: baseline;
+    overflow: hidden;
+}
+
+
+.brand-subtitle {
+    font-family: monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: #b5b5b5;
+}
+
+
+/* MENUPUNKTER */
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.header .nav-link {
+    position: relative;
+
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+
+/* HOVER ANIMATION */
+
+.header .nav-link:not(.nav-contact)::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 1px;
+
+    background: #dc582a;
+
+    transition: width 0.3s ease;
+}
+
+.header .nav-link:hover::after {
+    width: 100%;
+}
+
+.header .nav-link:hover {
+    color: #dc582a;
+}
+
+
+/* AKTIV SEKTION */
+
+.header .nav-link.active:not(.nav-contact) {
+    color: #dc582a;
+}
+
+.header .nav-link.active:not(.nav-contact)::before {
+    content: "[";
+    position: absolute;
+    left: -9px;
+}
+
+.header .nav-link.active:not(.nav-contact)::after {
+    content: "]";
+    position: absolute;
+
+    left: auto;
+    right: -9px;
+    bottom: auto;
+
+    width: auto;
+    height: auto;
+    background: none;
+}
+
+
+/* KONTAKTKNAP */
+
+.header .nav-contact {
+    background: #dc582a;
+    color: #ffffff;
+
+    padding: 12px 20px;
+    border-radius: 3px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.header .nav-contact:hover {
+    background: #bd4720;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.header .nav-contact.active {
+    outline: 1px solid #ffffff;
+    outline-offset: 3px;
+}
+
+
+/* AFSTAND TIL HEADER */
+
+main {
+    padding-top: 110px;
+}
+
+section[id] {
+    scroll-margin-top: 120px;
+}
+
+
+/* MOBILVERSION */
+
+@media (max-width: 700px) {
+
+    .header {
+        top: 10px;
+        width: calc(100% - 24px);
+        padding: 15px;
+
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .header nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .header .nav-link {
+        font-size: 10px;
+    }
+
+    .header .nav-contact {
+        padding: 8px 10px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    main {
+        padding-top: 140px;
+    }
+
+    section[id] {
+        scroll-margin-top: 150px;
+    }
+}
+/* SIMPELT LOGO */
+
+.header .brand {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.8px;
+    line-height: 1;
+    color: #ffffff;
+    text-decoration: none;
+}
+/* FORSIDE – TITEL */
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-weight: 900;
+    margin-bottom: 24px;
+}
+
+/* ORANGE &-TEGN */
+
+.hero h1 em {
+    color: #dc582a;
+    font-style: normal;
+}
+
+/* BESKRIVELSE */
+
+.hero p:not(.eyebrow) {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 460px;
+}
+/* FORSIDE – TITEL */
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 85px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+
+.hero h1 em {
+    color: #dc582a;
+    font-style: normal;
+}
+/* OM MIG – PORTRÆT */
+
+.portrait-slot {
+    border: none;
+    background: transparent;
+    margin: 0;
+}
+
+.portrait-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: none;
+}
+/* OM MIG – PORTRÆT */
+
+.portrait-slot {
+    border: none;
+    background: transparent;
+    margin: 0;
+}
+
+.portrait-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: none;
+}
+/* 12 / MINIMALISTISK KONTAKTKORT */
+
+.contact-box {
+    position: relative;
+    background: transparent;
+    color: #191919;
+    border: 1px solid #191919;
+    padding: 0;
+    margin-top: 24px;
+    clip-path: none;
+}
+
+/* Fjern de tidligere striber */
+
+.contact-box::before {
+    display: none;
+}
+
+/* Overskrift */
+
+.contact-box .contact-heading {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid #191919;
+    color: #dc582a;
+    font-size: 13px;
+}
+
+/* Kontaktoplysninger */
+
+.contact-box a {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #b5b1ab;
+    color: #191919;
+    text-decoration: none;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    transition: color 0.25s ease,
+                background 0.25s ease;
+}
+
+.contact-box a span {
+    font-size: 11px;
+    font-weight: bold;
+    color: inherit;
+}
+
+/* Pil */
+
+.contact-box a::after {
+    content: "↗";
+    position: static;
+    transform: none;
+    font-size: 22px;
+    text-align: right;
+}
+
+/* Hover */
+
+.contact-box a:hover {
+    background: #191919;
+    color: #f4f1eb;
+}
+
+.contact-box a:hover::after {
+    color: #dc582a;
+}
+
+/* Nederste arkivtekst */
+
+.contact-box .contact-bottom {
+    margin: 0;
+    padding: 16px 24px;
+    font-size: 10px;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+/* Mobilvisning */
+
+@media (max-width: 600px) {
+    .contact-box a {
+        grid-template-columns: minmax(0, 1fr) 24px;
+        padding: 16px;
+    }
+
+    .contact-box a span {
+        grid-column: 1 / -1;
+    }
+}
